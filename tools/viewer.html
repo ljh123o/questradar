@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ClaimCheck · QuestRadar</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f4ee;color:#152f2a;margin:0;font:16px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:1096px;margin:auto;padding:26px 36px 30px}button{font:inherit;cursor:pointer;color:inherit;border:none;background:transparent}button:focus-visible,summary:focus-visible{outline:3px solid #e9944b;outline-offset:3px}button:hover:not(:disabled){filter:brightness(.96)}button:disabled{opacity:.52;cursor:default}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:760;font-size:20px;display:flex;align-items:center;gap:9px;letter-spacing:-.7px}.marker{display:block;width:31px;height:31px;border:2px solid #143f33;border-radius:50%;position:relative;background:conic-gradient(from 24deg,#143f33 0turn,#143f33 .17turn,transparent .17turn)}.marker:after{content:"";position:absolute;inset:5px;border:2px solid #143f33;border-radius:50%}.pill,.micro,#tag,pre,footer{font:600 11px/1.45 ui-monospace,'SFMono-Regular',monospace;letter-spacing:1px}.pill{font-weight:700;background:#dfe7dc;color:#214d40;border-radius:100px;padding:6px 11px}.minor{font-size:13px;color:#53685f}.lang{font-size:13px;border-radius:6px;border:1px solid #b5c1b6;padding:5px 11px}header{padding-bottom:19px;border-bottom:1px solid #cfd7cf}h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.055em;line-height:1.07;max-width:860px;margin:20px 0 12px;font-weight:720}h1 span{color:#187356}h2{margin:0;font-size:25px;line-height:1.2;letter-spacing:-.7px}p{margin:0}#intro{color:#50665d;font-size:16px;margin:12px 0 25px}.panel{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.1fr);gap:24px}.steps{display:grid;gap:12px}.ticket{border:1.4px solid #ced8cc;background:#fffef9;text-align:left;width:100%;display:flex;align-items:center;justify-content:space-between;border-radius:14px;padding:21px 19px;gap:10px}.ticket strong{font-size:17px;letter-spacing:-.4px}.ticket b{font-size:23px;font-variant-numeric:tabular-nums}.ticket .minor{margin-top:5px}.ticket .stake{text-align:right;flex-shrink:0}.ticket[aria-pressed=true]{border-color:#176749;background:#e1f3df;box-shadow:0 0 0 1px #176749}.subhead{min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.seg{padding:3px;border:1px solid #cdd7c9;display:flex;border-radius:9px}.seg button{font-size:13px;flex:1 0 auto;padding:5px 10px;border-radius:6px}.seg button[aria-pressed=true]{background:#1b493c;color:#fff}.receipt{background:#11392f;color:#f7faf1;border-radius:19px;padding:26px;position:relative;isolation:isolate;overflow:hidden;min-height:348px;display:flex;flex-direction:column;gap:14px}.receipt .minor{color:#cbdfd3}.receipt .micro{color:#b9d6c7}.receipt h2{font-size:clamp(24px,3.3vw,37px);max-width:94%}#tag{color:#133d2f;background:#b3fa9f;padding:5px 9px;border-radius:6px;display:inline-block}#tag.wait{background:#ffcf8c}.radar{position:absolute;right:-4%;top:7%;height:86%;opacity:.83;z-index:-1}.receipt:not(.intro) .radar{opacity:.07}.intro h2,.intro #why{max-width:65%}#why{font-size:15px;line-height:1.55;color:#d9e9de}#status{margin-top:auto}.metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px dashed #548273;padding-top:14px;gap:8px}.metrics b{display:block;margin-top:5px;overflow-wrap:anywhere}.nav{margin-top:16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.nav button{font-size:13px;font-weight:660;border-radius:8px;padding:9px 13px;border:1px solid #9dad9f;flex-shrink:0}.nav #next{background:#184e3c;color:white;border-color:transparent}.nav #reset{margin-left:auto;color:#466457;border-color:transparent}.guide{margin-top:23px;background:#e4e9de;border-radius:12px;padding:15px 19px;font-size:13px;color:#3d5a4b}.guide b{color:#183e2f}details{padding-top:18px}summary{font-size:14px;cursor:pointer;font-weight:700}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fffef9;letter-spacing:0;font-size:12px;border:1px solid #d5dace;border-radius:9px;padding:16px}footer{margin-top:24px;border-top:1px solid #cfd7cf;color:#526657;padding:16px 0 8px;letter-spacing:0;font-size:11px}footer code{font-weight:500;overflow-wrap:anywhere;max-width:100%}[hidden]{display:none!important}
+@media(max-width:760px){main{padding:19px 17px}.panel{grid-template-columns:1fr;gap:10px}.steps{gap:8px}.ticket{padding:13px}.ticket strong{font-size:15px}.ticket .minor{margin-top:1px;font-size:12px}.ticket b{font-size:19px}.receipt{min-height:260px;gap:12px;padding:20px}.brand{font-size:18px}.pill{font-size:10px;letter-spacing:.2px}.marker{width:27px;height:27px}.minor{font-size:12px}h1{font-size:36px}#intro{font-size:14px;margin-bottom:14px}.nav{gap:6px}.nav button{padding:8px 10px}.seg button{padding:5px 8px}.row{gap:7px}#why{font-size:14px}header{gap:6px;padding-bottom:12px}.radar{right:-18%}.receipt #status{font-size:13px}.guide{margin-top:15px;padding:12px}footer{margin-top:18px}}
+@media(max-width:365px){.pill{display:none}.ticket strong{font-size:14px}.seg button{padding:5px 6px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><span class="marker"></span>QuestRadar<small class="minor">/ ClaimCheck</small></div><div class="row"><span id="offline" class="pill">OFFLINE · GNO VM</span><button class="lang" id="lang">中文</button></div></header>
+<h1><span id="hook"></span><br><span id="ask" style="color:inherit"></span></h1>
+<p id="intro"></p>
+<div class="panel">
+<section><div class="subhead"><div class="micro" id="pick"></div><span id="sample" class="minor"></span></div>
+<div class="steps" id="cards"></div></section>
+<section><div class="subhead"><div id="as" class="micro"></div><div class="seg" id="roles"></div></div>
+<div class="receipt intro" id="receipt" aria-live="polite">
+<svg aria-hidden="true" class="radar" viewBox="0 0 320 320" fill="none" stroke="#82ca9b">
+<defs><linearGradient id="beam"><stop stop-color="#d4ffac" stop-opacity=".82"/><stop offset="1" stop-color="#86d49d" stop-opacity=".03"/></linearGradient></defs>
+<g opacity=".52"><circle cx="160" cy="160" r="145"/><circle cx="160" cy="160" r="104"/><circle cx="160" cy="160" r="63"/><path d="M160 3V317M3 160H317" stroke-dasharray="4,6"/></g>
+<path d="M160 160L225 30A145 145 0 0 1 304 177Z" fill="url(#beam)" stroke="none"/><path d="M160 160L225 30" stroke-width="2"/>
+<g fill="#cafa9c" stroke-width="0"><circle cx="160" cy="160" r="5"/><circle cx="225" cy="85" r="7"/><circle cx="95" cy="230" r="4"/><circle cx="266" cy="134" r="4"/></g>
+<circle cx="225" cy="85" r="13" stroke="#b9fd9e"/></svg>
+<div class="row"><span id="tag"></span><span class="micro" id="phase"></span></div>
+<h2 id="headline"></h2><p id="why"></p>
+<div id="status"></div>
+</div></section></div>
+<div class="nav"><button id="back"></button><button id="next"></button><button id="reset"></button></div>
+<div class="guide" id="guide"></div>
+<details id="evidence"><summary id="jsonlabel"></summary><pre id="json"></pre></details>
+<footer><span>CLAIMCHECK / 01 · GNO SOURCE SHA256</span><code>%%SOURCE%%</code></footer>
+<noscript>Open in a browser with JavaScript enabled. No network or wallet required.</noscript>
+</main>
+<script id="fixture" type="application/json">%%REPLAY%%</script>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id);
+const events=JSON.parse($('fixture').textContent);
+let cn=false, choice=-1, step=0, role=0;
+const routes=[['closed','refunded'],['taken'],['ready','claimed','submitted','revision','protected','paid']];
+const msg=(en,zh)=>cn?zh:en;
+const cash=value=>Number(value)/1e6+' GNOT'; // bounded integer demo data only
+const titles=[['Repair a glossary','修订术语表'],['Review a release','审阅更新日志'],['Translate the quickstart','翻译上手指南']];
+const text=(id,s)=>{$(id).textContent=s};
+const get=(stage,actor=role)=>events.filter(e=>e.stage===stage)[actor].receipt;
+const caption={
+ READY:['This one is open to you.','这单你能接。','The deadline is five minutes away. A check reserves nothing. Recheck before claiming.','距离截止还剩五分钟。预检不占名额，认领时会再核一次。'],
+ OWN_POST:['You posted this.','这是你发布的。','The poster cannot claim their own quest. Switch to Alice to see the same record as a worker.','发单者不能自领。换到 Alice，看看同一笔任务对接单者意味着什么。'],
+ TAKEN:['The reward is reserved.','这笔钱已经有人接了。','Another worker has the sole claim. Funding alone does not signal availability.','只有认领者能交付。显示有托管金不代表还能接。'],
+ REFUND_DUE:['Still funded. Too late.','钱还在，时间已过。','The record still says Open. The cutoff has passed. Anyone can trigger a refund, but only the poster gets it.','原始状态仍是 Open，截止已到。谁都可以触发退款，但钱只退给发单者。'],
+ REFUNDED:['Back with the poster.','已退回发单者。','The refund was triggered by a third account. That account received none of the reward.','第三个账户发起了退款，但没有获得这份赏金。'],
+ YOURS:['You hold the claim.','你是独占认领人。','Only this address can submit proof. Try another account to see its permissions.','只有这个地址可以交付。切换身份，看看其他人能做什么。'],
+ IN_REVIEW:['Waiting for review.','等待验收。','Only the poster can release the reward. Before the cutoff, they can request a revision instead.','只有发单者可以放款。截止前还能要求返工。'],
+ PAID:['3 GNOT to Alice.','Alice 收到 3 GNOT。','Mock balances reconcile. A second approval was refused. An expired, unpaid review would instead unlock a refund.','模拟账本余额已核对，二次放款被拒。如果验收期过了仍未付款，就只能触发退款。']
+};
+const names={
+ closed:['At the cutoff','到期时'],taken:['Reserved','已被认领'],ready:['Before claim','认领前'],
+ claimed:['Alice claims','Alice 认领'],submitted:['Proof v1','第一稿'],revision:['Revision','退回修改'],
+ protected:['Proof v2 · cutoff','第二稿 · 到期'],paid:['Approved','确认放款'],refunded:['Refund sent','已退款']
+};
+const prompts={
+ refunded:['Replay refund','回放退款'],claimed:['Replay Alice’s claim','回放 Alice 认领'],
+ submitted:['View proof v1','查看第一稿'],revision:['Replay revision','回放退修'],
+ protected:['Resubmit before cutoff','回放到期前重交'],paid:['View payout','查看放款']
+};
+function draw(){
+ document.documentElement.lang=cn?'zh-CN':'en';
+ text('lang',cn?'EN':'中文');
+ text('offline',msg('OFFLINE · GNO VM','离线 · GNO VM'));
+ text('hook',msg('Three funded quests.','三笔任务都有钱。'));
+ text('ask',msg('Which one can you claim?','你能接哪一笔？'));
+ text('intro',msg('Explore an escrow decision before you sign. Replay of a local VM test, not live funds.','签名前，看看合约会作何判断。以下是本地虚拟机回放，不涉及真实资产。'));
+ text('pick',msg('01 / PICK A QUEST','01 / 选择任务'));
+ text('sample',msg('Starting snapshot','起始快照'));
+ text('as',msg('02 / CHECK AS','02 / 切换视角'));
+ const roles=['Alice',msg('Poster','发单者'),'Bob'];
+ $('roles').innerHTML=roles.map((name,i)=>'<button data-role="'+i+'" aria-pressed="'+(i===role)+'">'+name+'</button>').join('');
+ $('cards').innerHTML=routes.map((route,i)=>{
+   const r=get(route[0]);
+   const hint=[msg('Open · cutoff reached','开放 · 刚好到期'),msg('Claimed · Bob','认领人 · Bob'),msg('Open · 5 min left','开放 · 剩余 5 分钟')][i];
+   return '<button class="ticket" data-card="'+i+'" aria-pressed="'+(i===choice)+'"><div><strong>'+msg(...titles[i])+'</strong><div class="minor">'+hint+'</div></div><div class="stake"><b>'+Number(r.reward_ugnot)/1e6+'</b><div class="micro">GNOT</div></div></button>';
+ }).join('');
+ text('reset',msg('Reset ↺','重置 ↺'));
+ text('back',msg('← Back','← 上一步'));
+ $('back').hidden=step===0;
+ $('receipt').className='receipt'+(choice===-1?' intro':'');
+ $('evidence').hidden=choice<0;
+ $('next').hidden=choice<0;
+ $('tag').className='';
+ text('guide',msg('Read-only replay. Select a listing, change roles, then step through the recorded actions. Every card uses receipts emitted by the same Gno policy as the transaction checks. No network, wallet or payment.','只读回放。点任务、切身份，再逐步查看模拟操作。每张卡片都来自同一套 Gno 规则生成的原始回执；不联网、不需要钱包、不付款。'));
+ if(choice<0){
+   text('tag','CLAIMCHECK / 01');text('phase','');text('headline',msg('Don’t chase a stale listing.','别为过期的悬赏白忙。'));
+   text('why',msg('Start with Alice. An open record and locked coins can still mean “too late”.','以 Alice 的身份试一试。即使状态仍是开放，钱也还锁着，也可能已经来不及。'));
+   text('status',msg('← Choose a quest to inspect','选择一笔任务查看'));return;
+ }
+ const route=routes[choice],stage=route[step],r=get(stage),next=route[step+1];
+ const d=caption[r.code]; text('tag',r.code); $('tag').className=r.can_claim||r.code==='PAID'?'':'wait';
+ text('phase',msg(...names[stage])+' · '+(step+1)+'/'+route.length);
+ text('headline',msg(d[0],d[1]));
+ let why=msg(d[2],d[3]);
+ if(stage==='revision') why=msg('The poster requested a revision. Alice still owns the claim. No money moved.','发单者退回了第一稿，Alice 保留交付权。款项没有移动。');
+ if(stage==='protected') why=msg('Proof arrived one second before cutoff. For the next 24 hours, approval is possible but refund and revision are blocked.','第二稿在截止前一秒提交。接下来 24 小时可以放款，不能退款或退修。');
+ text('why',why);
+ const actions=[r.next,r.alternate].filter(Boolean).join(' / ')||msg('None','无');
+ $('status').innerHTML='<div class="metrics"><div><span class="micro">'+msg('STILL LOCKED','仍在托管')+'</span><b>'+cash(r.locked_ugnot)+'</b></div><div><span class="micro">'+roles[role]+' · '+msg('ALLOWED','可执行')+'</span><b>'+actions+'</b></div></div>';
+ $('next').hidden=!next;
+ if(next) text('next',msg(...prompts[next])+' →');
+ text('jsonlabel',msg('Inspect the VM receipt · JSON','查看虚拟机回执 · JSON'));
+ text('json',JSON.stringify({environment:'local-vm-only',stage,receipt:r},null,2));
+}
+$('roles').onclick=e=>{const b=e.target.closest('button');if(!b)return;role=Number(b.dataset.role);draw()};
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;choice=Number(b.dataset.card);step=0;draw()};
+$('next').onclick=()=>{if(choice>=0&&step+1<routes[choice].length){step++;draw()}};
+$('back').onclick=()=>{if(step>0){step--;draw()}};
+$('lang').onclick=()=>{cn=!cn;draw()};
+$('reset').onclick=()=>{choice=-1;role=step=0;$('evidence').open=false;draw()};
+draw();
+</script></body></html>
